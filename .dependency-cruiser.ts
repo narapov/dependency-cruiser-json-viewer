@@ -45,7 +45,7 @@ const config: IConfiguration = {
     // "unknown" external import is wrongly treated as a forbidden non-src target.
     enhancedResolveOptions: {
       exportsFields: ['exports'],
-      conditionNames: ['import', 'require', 'node', 'default'],
+      conditionNames: ['import', 'require', 'node', 'types', 'default'],
     },
   },
 };
