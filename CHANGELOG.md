@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.12.1](https://github.com/narapov/dependency-cruiser-json-viewer/compare/v1.12.0...v1.12.1) (2026-12-06)
+
+### Bug Fixes
+
+- add types to conditionNames ([4faea05](https://github.com/narapov/dependency-cruiser-json-viewer/commit/4faea05291c34b01faf229045815186e980e9971))
+
+### Miscellaneous Chores
+
+- bump external deps ([#38](https://github.com/narapov/dependency-cruiser-json-viewer/issues/38)) ([8465e59](https://github.com/narapov/dependency-cruiser-json-viewer/commit/8465e590bfdd400d11146e29c0b06c35d35bf3c4))
+- upgrade @xyflow/react to v13 ([#37](https://github.com/narapov/dependency-cruiser-json-viewer/issues/37)) ([d9adae6](https://github.com/narapov/dependency-cruiser-json-viewer/commit/d9adae68a7ab442bc339ff30e613bb7b8f93982f))
+
 ## [1.12.0](https://github.com/narapov/dependency-cruiser-json-viewer/compare/v1.11.0...v1.12.0) (2026-11-23)
 
 ### Features
