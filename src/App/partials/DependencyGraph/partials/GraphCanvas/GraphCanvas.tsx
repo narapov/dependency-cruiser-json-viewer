@@ -5,7 +5,7 @@ import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import LinearProgress from '@mui/material/LinearProgress';
 import Snackbar from '@mui/material/Snackbar';
-import { useColorScheme, useTheme } from '@mui/material/styles';
+import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 import { Background, Controls, MiniMap, Panel, ReactFlow, type Node } from '@xyflow/react';
 
@@ -77,7 +77,6 @@ export function GraphCanvas(props: GraphCanvasProps) {
 
   const { t } = useTranslation();
   const theme = useTheme();
-  const { mode } = useColorScheme();
   const colorMode = useResolvedColorMode();
   const folderColors = useThemedFolderColors(folderBaseColors, colorMode);
 
@@ -210,7 +209,7 @@ export function GraphCanvas(props: GraphCanvasProps) {
           edges={highlightedEdges}
           nodeTypes={nodeTypes}
           edgeTypes={edgeTypes}
-          colorMode={mode ?? 'system'}
+          forceColorMode={colorMode}
           onNodeClick={onNodeClick}
           onEdgeClick={onEdgeClick}
           onPaneClick={onPaneClick}

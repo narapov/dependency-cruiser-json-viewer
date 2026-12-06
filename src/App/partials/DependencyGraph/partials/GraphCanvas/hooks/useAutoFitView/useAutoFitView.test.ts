@@ -26,7 +26,7 @@ describe('useAutoFitView', () => {
       }),
     );
 
-    expect(fitView).toHaveBeenCalledWith({ padding: 0.2, duration: 300 });
+    expect(fitView).toHaveBeenCalledWith({ padding: '10%', duration: 300 });
   });
 
   it('does not fit when there are no layout nodes', () => {

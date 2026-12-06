@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, type Dispatch, type SetStateAction } from 'react';
 import { useLatest } from 'react-use';
 
-import { useNodesState, type Node, type NodeChange, type OnNodeDrag } from '@xyflow/react';
+import { NodeChangeset, useNodesState, type Node, type OnNodeDrag, type OnNodesChange } from '@xyflow/react';
 
 import type { CruiseSnapshot } from '@/domain';
 
@@ -23,7 +23,7 @@ interface UseReactFlowGraphInput {
 
 interface UseReactFlowGraphResult {
   nodes: Node[];
-  onNodesChange: (changes: NodeChange[]) => void;
+  onNodesChange: OnNodesChange<Node>;
   onNodeDrag: OnNodeDrag<Node>;
   onNodeDragStop: OnNodeDrag<Node>;
 }
@@ -65,7 +65,7 @@ export function useReactFlowGraph(config: UseReactFlowGraphInput): UseReactFlowG
       // RF's 3rd onNodeDrag arg is only dragged items; compare against full node state.
       const changes = layoutedMapToNodeChanges(reflowed, nodesRef.current);
       if (changes.length > 0) {
-        onNodesChange(changes);
+        onNodesChange(new NodeChangeset(changes));
       }
     },
     [applyNodePositionToCache, autoLayoutOnly, nodesRef, onNodesChange, setIsDragging],
