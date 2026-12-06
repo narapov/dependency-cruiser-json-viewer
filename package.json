@@ -69,7 +69,7 @@
   },
   "devDependencies": {
     "@babel/core": "^8.1.5",
-    "@baybreezy/file-extension-icon": "^0.0.5",
+    "@baybreezy/file-extension-icon": "^0.0.7",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@emotion/react": "^11.14.0",
