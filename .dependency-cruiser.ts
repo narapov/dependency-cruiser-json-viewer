@@ -28,6 +28,25 @@ const config: IConfiguration = {
     tsConfig: {
       fileName: 'tsconfig.app.json',
     },
+    // Pass-through options for webpack enhanced-resolve (how depcruise maps import
+    // strings to on-disk paths before classifying dependencyTypes / applying rules).
+    //
+    // exportsFields: when a package.json has an `exports` map, use it to resolve
+    // entrypoints and subpaths (e.g. `@scope/pkg/material`). Packages without
+    // `exports` fall back to mainFields / index files — this setting is ignored
+    // for them.
+    //
+    // conditionNames: which `exports` conditions are active, in preference order
+    // (`import` → ESM, `require` → CJS, `node`, then `default` as fallback). Nested
+    // maps like `{ import: { types, default } }` are walked with the same list.
+    // Without conditionNames, enhanced-resolve looks up exports under conditions
+    // `[]`, so modern exports-only subpaths fail to resolve → couldNotResolve /
+    // dependencyType "unknown". Layer rules only skip npm|npm-dev|core, so an
+    // "unknown" external import is wrongly treated as a forbidden non-src target.
+    enhancedResolveOptions: {
+      exportsFields: ['exports'],
+      conditionNames: ['import', 'require', 'node', 'default'],
+    },
   },
 };
 
