@@ -25,7 +25,7 @@ export function usePendingFocusNode(config: UsePendingFocusNodeInput): UsePendin
   const pendingFocusPathRef = useRef<string | null>(null);
 
   const runFitView = (path: string) => {
-    void fitView({ nodes: [{ id: path }], padding: 0.5, duration: 300 });
+    void fitView({ nodes: [{ id: path }], padding: '20%', duration: 300 });
   };
 
   const focusNode = (path: string) => {
@@ -51,7 +51,7 @@ export function usePendingFocusNode(config: UsePendingFocusNodeInput): UsePendin
           return;
         }
         pendingFocusPathRef.current = null;
-        void fitView({ nodes: [{ id: path }], padding: 0.5, duration: 300 });
+        void fitView({ nodes: [{ id: path }], padding: '20%', duration: 300 });
       }, 100);
 
       return () => {

@@ -78,7 +78,7 @@ describe('usePendingFocusNode', () => {
       result.current.focusNode('src/a.ts');
     });
 
-    expect(fitView).toHaveBeenCalledWith({ nodes: [{ id: 'src/a.ts' }], padding: 0.5, duration: 300 });
+    expect(fitView).toHaveBeenCalledWith({ nodes: [{ id: 'src/a.ts' }], padding: '20%', duration: 300 });
   });
 
   it('does not fit immediately when the node is missing', () => {
@@ -137,7 +137,7 @@ describe('usePendingFocusNode', () => {
 
     expect(fitView).toHaveBeenCalledWith({
       nodes: [{ id: 'src/pending.ts' }],
-      padding: 0.5,
+      padding: '20%',
       duration: 300,
     });
   });
@@ -175,7 +175,7 @@ describe('usePendingFocusNode', () => {
     expect(fitView).toHaveBeenCalledTimes(1);
     expect(fitView).toHaveBeenCalledWith({
       nodes: [{ id: 'src/a.ts' }],
-      padding: 0.5,
+      padding: '20%',
       duration: 300,
     });
 

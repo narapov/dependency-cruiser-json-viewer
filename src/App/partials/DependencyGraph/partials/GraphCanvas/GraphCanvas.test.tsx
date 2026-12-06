@@ -176,7 +176,7 @@ describe('GraphCanvas', () => {
     renderGraphCanvas(<GraphCanvas ref={ref} {...baseProps} />);
 
     ref.current?.focusNode('src/a.ts');
-    expect(fitView).toHaveBeenCalledWith({ nodes: [{ id: 'src/a.ts' }], padding: 0.5, duration: 300 });
+    expect(fitView).toHaveBeenCalledWith({ nodes: [{ id: 'src/a.ts' }], padding: '20%', duration: 300 });
 
     fitView.mockClear();
     ref.current?.focusNode('missing.ts');

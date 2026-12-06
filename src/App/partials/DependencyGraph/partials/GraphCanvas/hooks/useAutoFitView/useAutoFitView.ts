@@ -35,7 +35,7 @@ export function useAutoFitView(config: UseAutoFitViewInput): void {
     const selectionChanged = prevSelectionKeyRef.current !== selectionKey;
 
     if (isInitialLayout || selectionChanged) {
-      void fitView({ padding: 0.2, duration: 300 });
+      void fitView({ padding: '10%', duration: 300 });
     }
 
     prevSelectionKeyRef.current = selectionKey;
