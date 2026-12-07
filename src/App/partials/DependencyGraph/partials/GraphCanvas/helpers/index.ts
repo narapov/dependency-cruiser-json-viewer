@@ -15,5 +15,7 @@ export * from './toRoutableEdges';
 export * from './toThinRoutingEdges';
 export * from './avoidRouteToPath';
 export * from './isEdgeEmphasized';
+export * from './isGraphHoverChromeTarget';
+export * from './pickHoveredGraphNodePath';
 export * from './routeEdgesWithLibavoid';
 // Intentionally not re-exported: routeEdgesWorker (pulls libavoid worker into Vitest graph).

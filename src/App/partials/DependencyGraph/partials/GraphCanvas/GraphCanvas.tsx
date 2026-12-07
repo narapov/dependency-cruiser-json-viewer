@@ -23,6 +23,7 @@ import {
   useCustomPositionedGraph,
   useDependencyGraphImperativeRef,
   useEdgeContextMenu,
+  useGraphHoverPath,
   useGraphWorkspaceActions,
   useHighlightedEdges,
   useLayoutCache,
@@ -38,6 +39,8 @@ import { GraphLayoutToggle } from './partials/GraphLayoutToggle';
 import { GraphLegend } from './partials/GraphLegend';
 import { GraphLoader } from './partials/GraphLoader';
 import { GraphMarkers } from './partials/GraphMarkers';
+import { HoveredPathPanel } from './partials/HoveredPathPanel';
+import { MiniMapNodeWithTitle } from './partials/MiniMapNodeWithTitle';
 import { NodeContextMenuControlsProvider, useNodeContextMenu } from './partials/NodeContextMenu';
 
 const nodeTypes = {
@@ -201,8 +204,14 @@ export function GraphCanvas(props: GraphCanvasProps) {
     ...(autoLayoutOnly ? {} : { onAutoLayoutGroup, onAutoLayoutGroupRecursive }),
   });
 
+  const { hoveredPath, onPointerMove, onPointerLeave } = useGraphHoverPath({ positionedNodes });
+
   return (
-    <Box sx={{ position: 'relative', height: '100%', minHeight: 0 }}>
+    <Box
+      sx={{ position: 'relative', height: '100%', minHeight: 0 }}
+      onMouseMove={onPointerMove}
+      onMouseLeave={onPointerLeave}
+    >
       <NodeContextMenuControlsProvider value={{ openContextMenu, openAtElement }}>
         <ReactFlow
           nodes={layoutNodes}
@@ -262,10 +271,12 @@ export function GraphCanvas(props: GraphCanvasProps) {
               </Box>
             </Panel>
           )}
+          <HoveredPathPanel path={hoveredPath} />
           <MiniMap
             position="bottom-left"
             pannable
             zoomable
+            nodeComponent={MiniMapNodeWithTitle}
             nodeColor={miniMapNodeColor}
             nodeStrokeColor={colorMode === 'dark' ? theme.palette.grey[600] : theme.palette.grey[500]}
             nodeStrokeWidth={1}

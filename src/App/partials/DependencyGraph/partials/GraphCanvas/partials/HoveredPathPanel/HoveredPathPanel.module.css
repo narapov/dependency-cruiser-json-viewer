@@ -1,0 +1,21 @@
+/* Matches MiniMap width / Controls width / React Flow panel margin in GraphCanvas. */
+.panel {
+  --hovered-path-minimap-width: 160px;
+  --hovered-path-controls-width: 28px;
+  --hovered-path-panel-margin: 15px;
+  display: none;
+}
+
+@media (hover: hover) {
+  .panel:global(.react-flow__panel) {
+    left: calc(var(--hovered-path-minimap-width) + var(--hovered-path-panel-margin));
+    right: calc(var(--hovered-path-controls-width) + var(--hovered-path-panel-margin));
+    max-width: calc(
+      100% - var(--hovered-path-minimap-width) - var(--hovered-path-controls-width) - var(--hovered-path-panel-margin) *
+        2 * 2
+    );
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+}
