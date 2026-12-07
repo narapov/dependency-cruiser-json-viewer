@@ -1,6 +1,7 @@
 # dependency-cruiser-json-viewer
 
 [![npm version](https://img.shields.io/npm/v/dependency-cruiser-json-viewer.svg)](https://www.npmjs.com/package/dependency-cruiser-json-viewer)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/narapov/dependency-cruiser-json-viewer)
 
 Interactive browser viewer for [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) JSON cruise results — explore file trees, dependency graphs, circular dependencies, and module relations.
 
