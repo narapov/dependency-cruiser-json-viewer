@@ -106,8 +106,8 @@
     "title": "JSON du résultat cruise"
   },
   "quickPick": {
-    "commandPlaceholder": "Tapez le nom d'une commande à exécuter...",
-    "filePlaceholder": "Rechercher des fichiers et dossiers...",
+    "commandPlaceholder": "Tapez le nom d'une commande à exécuter…",
+    "filePlaceholder": "Rechercher des fichiers et dossiers…",
     "noMatchingCommands": "Aucune commande correspondante",
     "typeToFilterCommands": "Tapez pour filtrer les commandes",
     "noMatchingFiles": "Aucun fichier ou dossier correspondant",
@@ -136,7 +136,7 @@
     "de": "Deutsch",
     "ru": "Русский",
     "es": "Español",
-    "active": "(actif)"
+    "active": "(active)"
   },
   "graph": {
     "legend": {
@@ -147,7 +147,7 @@
       "warning": "Avertissement",
       "selected": "Sélectionné",
       "typeOnly": "Type uniquement",
-      "typeOnlyCircular": "Type uniquement circulaire"
+      "typeOnlyCircular": "Circulaires (type uniquement)"
     },
     "edgeMenu": {
       "viewSource": "Voir la source",
@@ -156,8 +156,8 @@
     "emptySelection": "Sélectionnez des fichiers ou des dossiers pour afficher les dépendances",
     "loading": "Chargement du graphe de dépendances",
     "buildError": "Échec de la construction du graphe de dépendances.",
-    "autoLayoutOnly": "Mise en page automatique uniquement",
-    "autoLayoutOnlyHint": "Toujours utiliser la mise en page automatique et désactiver le glisser-déposer. Désactivé, le glisser-déposer est disponible ; le pliage et le dépliage des dossiers ne repositionnent pas les voisins ; utilisez « Mise en page automatique » dans le menu contextuel du dossier pour réorganiser son contenu.",
+    "autoLayoutOnly": "Disposition automatique uniquement",
+    "autoLayoutOnlyHint": "Toujours utiliser la disposition automatique et désactiver le glisser-déposer. Désactivé, le glisser-déposer est disponible ; le pliage et le dépliage des dossiers ne repositionnent pas les voisins ; utilisez « Disposition automatique » dans le menu contextuel du dossier pour réorganiser son contenu.",
     "edgesType": "Type des arêtes",
     "edgesTypeBezier": "Bézier",
     "edgesTypeStraight": "Droit",

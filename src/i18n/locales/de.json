@@ -4,7 +4,7 @@
     "watchMode": "watch-mode",
     "watchModeTooltip": "Das manuelle Laden von Dateien ist deaktiviert. Das Cruise-Ergebnis wird automatisch neu geladen, wenn sich die Datei ändert.",
     "cruiseResultUpdated": "Cruise-Ergebnis aktualisiert.",
-    "modulesCountFiltered": "{{filtered}}/{{total}} module",
+    "modulesCountFiltered": "{{filtered}}/{{total}} Module",
     "loadErrorTitle": "Cruise-Ergebnis konnte nicht geladen werden",
     "noCruiseResultTitle": "Kein Cruise-Ergebnis geladen",
     "noCruiseResultMessage": "Laden Sie eine dependency-cruiser-JSON-Datei, um Ihr Projekt zu erkunden.",
@@ -25,8 +25,8 @@
     "showFileTree": "Dateibaum einblenden ({{shortcut}})",
     "hideRules": "Regeln ausblenden ({{shortcut}})",
     "showRules": "Regeln einblenden ({{shortcut}})",
-    "hideCircular": "Zirkuläre ausblenden ({{shortcut}})",
-    "showCircular": "Zirkuläre einblenden ({{shortcut}})",
+    "hideCircular": "Zyklen ausblenden ({{shortcut}})",
+    "showCircular": "Zyklen einblenden ({{shortcut}})",
     "hideHighlights": "Hervorhebungen ausblenden ({{shortcut}})",
     "showHighlights": "Hervorhebungen einblenden ({{shortcut}})",
     "about": "Über"
@@ -94,7 +94,7 @@
     "loadWorkspaceSettings": "Workspace: Einstellungen laden",
     "showFileTree": "Ansicht: Dateibaum anzeigen",
     "showRulesPanel": "Ansicht: Regelpanel anzeigen",
-    "showCircularPanel": "Ansicht: Zirkuläres Panel anzeigen",
+    "showCircularPanel": "Ansicht: Zyklus-Panel anzeigen",
     "showHighlightsPanel": "Ansicht: Hervorhebungen-Panel anzeigen",
     "toggleSidebar": "Ansicht: Seitenleiste ein-/ausblenden",
     "unselectAll": "Auswahl: Auswahl aufheben",
@@ -103,11 +103,11 @@
     "viewCruiseResultJson": "Cruise-Ergebnis: JSON anzeigen"
   },
   "cruiseResultJson": {
-    "title": "Cruise-Result-JSON"
+    "title": "JSON des Cruise-Ergebnisses"
   },
   "quickPick": {
-    "commandPlaceholder": "Geben Sie den Namen eines Befehls ein...",
-    "filePlaceholder": "Dateien und Ordner suchen...",
+    "commandPlaceholder": "Geben Sie den Namen eines Befehls ein…",
+    "filePlaceholder": "Dateien und Ordner suchen…",
     "noMatchingCommands": "Keine passenden Befehle",
     "typeToFilterCommands": "Tippen, um Befehle zu filtern",
     "noMatchingFiles": "Keine passenden Dateien oder Ordner",
@@ -147,7 +147,7 @@
       "warning": "Warnung",
       "selected": "Ausgewählt",
       "typeOnly": "Nur Typ",
-      "typeOnlyCircular": "Nur Typ zirkulär"
+      "typeOnlyCircular": "Zirkulär (nur Typ)"
     },
     "edgeMenu": {
       "viewSource": "Quelle anzeigen",
@@ -222,7 +222,7 @@
   "sidebar": {
     "files": "Dateien",
     "rules": "Regeln",
-    "circular": "Zirkulär"
+    "circular": "Zyklen"
   },
   "circular": {
     "empty": "Keine zirkulären Abhängigkeiten",
@@ -235,10 +235,10 @@
   "rules": {
     "empty": "Keine Regeln in diesem Cruise-Ergebnis.",
     "noMatches": "Keine Regeln entsprechen dem Filter.",
-    "noViolations": "Keine Verstöße",
+    "noViolations": "Keine Verletzungen",
     "filterPlaceholder": "Regeln filtern…",
-    "withViolations": "Mit Verstößen",
-    "withoutViolations": "Ohne Verstöße",
+    "withViolations": "Mit Verletzungen",
+    "withoutViolations": "Ohne Verletzungen",
     "violationsCount": "{{count}}",
     "viewJson": "Regel-JSON anzeigen",
     "showViolationsOnly": "Nur Verletzungen anzeigen",
