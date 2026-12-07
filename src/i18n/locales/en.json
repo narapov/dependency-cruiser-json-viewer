@@ -25,8 +25,8 @@
     "showFileTree": "Show file tree ({{shortcut}})",
     "hideRules": "Hide rules ({{shortcut}})",
     "showRules": "Show rules ({{shortcut}})",
-    "hideCircular": "Hide circular ({{shortcut}})",
-    "showCircular": "Show circular ({{shortcut}})",
+    "hideCircular": "Hide cycles ({{shortcut}})",
+    "showCircular": "Show cycles ({{shortcut}})",
     "hideHighlights": "Hide highlights ({{shortcut}})",
     "showHighlights": "Show highlights ({{shortcut}})",
     "about": "About"
@@ -45,8 +45,8 @@
     "collapse": "Collapse",
     "expandFolder": "Expand folder",
     "collapseFolder": "Collapse folder",
-    "expandRecursive": "Expand recursive",
-    "collapseRecursive": "Collapse recursive",
+    "expandRecursive": "Expand recursively",
+    "collapseRecursive": "Collapse recursively",
     "expandToLevel": "Expand to level…",
     "collapseToLevel": "Collapse to level…",
     "autoLayout": "Auto layout",
@@ -79,7 +79,7 @@
     "exportGraphDot": "Graph: Export DOT",
     "exportGraphMermaid": "Graph: Export Mermaid",
     "viewGraphDotOnline": "Graph: View DOT Online",
-    "selectEdgesType": "Graph: Select Edges Type",
+    "selectEdgesType": "Graph: Select Edge Type",
     "expandAllRecursive": "File Tree: Expand All Recursively",
     "collapseAllRecursive": "File Tree: Collapse All Recursively",
     "expandRootsToLevel": "File Tree: Expand Roots to Level…",
@@ -94,7 +94,7 @@
     "loadWorkspaceSettings": "Workspace: Load Settings",
     "showFileTree": "View: Show File Tree",
     "showRulesPanel": "View: Show Rules Panel",
-    "showCircularPanel": "View: Show Circular Panel",
+    "showCircularPanel": "View: Show Cycles Panel",
     "showHighlightsPanel": "View: Show Highlights Panel",
     "toggleSidebar": "View: Toggle Sidebar",
     "unselectAll": "Selection: Unselect All",
@@ -106,8 +106,8 @@
     "title": "Cruise Result JSON"
   },
   "quickPick": {
-    "commandPlaceholder": "Type the name of a command to run...",
-    "filePlaceholder": "Search files and folders...",
+    "commandPlaceholder": "Type the name of a command to run…",
+    "filePlaceholder": "Search files and folders…",
     "noMatchingCommands": "No matching commands",
     "typeToFilterCommands": "Type to filter commands",
     "noMatchingFiles": "No matching files or folders",
@@ -147,7 +147,7 @@
       "warning": "Warning",
       "selected": "Selected",
       "typeOnly": "Type-only",
-      "typeOnlyCircular": "Type-only circular"
+      "typeOnlyCircular": "Type-only cycles"
     },
     "edgeMenu": {
       "viewSource": "View source",
@@ -158,15 +158,15 @@
     "buildError": "Failed to build the dependency graph.",
     "autoLayoutOnly": "Auto layout only",
     "autoLayoutOnlyHint": "Always use automatic layout and disable drag-and-drop. When off, drag-and-drop is enabled; collapsing or expanding folders does not shift neighbors back; use Auto layout in the folder context menu to relayout a folder's contents.",
-    "edgesType": "Edges type",
+    "edgesType": "Edge type",
     "edgesTypeBezier": "Bezier",
     "edgesTypeStraight": "Straight",
     "edgesTypeSimpleOrthogonal": "Simple orthogonal",
     "edgesTypeLibavoidOrthogonal": "Libavoid orthogonal (slow)",
     "libavoidRoutingProgress": "Routing edges",
     "libavoidOverlapProgress": "Resolving overlaps",
-    "selectEdgesType": "Select Edges Type",
-    "edgesTypeOptions": "Edges type options",
+    "selectEdgesType": "Select Edge Type",
+    "edgesTypeOptions": "Edge type options",
     "edgesTypeActive": "(active)"
   },
   "dependencyPanel": {
@@ -222,7 +222,7 @@
   "sidebar": {
     "files": "Files",
     "rules": "Rules",
-    "circular": "Circular"
+    "circular": "Cycles"
   },
   "circular": {
     "empty": "No circular dependencies",

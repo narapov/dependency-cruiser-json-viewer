@@ -25,8 +25,8 @@
     "showFileTree": "Mostrar árbol de archivos ({{shortcut}})",
     "hideRules": "Ocultar reglas ({{shortcut}})",
     "showRules": "Mostrar reglas ({{shortcut}})",
-    "hideCircular": "Ocultar circulares ({{shortcut}})",
-    "showCircular": "Mostrar circulares ({{shortcut}})",
+    "hideCircular": "Ocultar ciclos ({{shortcut}})",
+    "showCircular": "Mostrar ciclos ({{shortcut}})",
     "hideHighlights": "Ocultar resaltados ({{shortcut}})",
     "showHighlights": "Mostrar resaltados ({{shortcut}})",
     "about": "Acerca de"
@@ -94,7 +94,7 @@
     "loadWorkspaceSettings": "Espacio de trabajo: Cargar ajustes",
     "showFileTree": "Vista: Mostrar árbol de archivos",
     "showRulesPanel": "Vista: Mostrar panel de reglas",
-    "showCircularPanel": "Vista: Mostrar panel circular",
+    "showCircularPanel": "Vista: Mostrar panel de ciclos",
     "showHighlightsPanel": "Vista: Mostrar panel de resaltados",
     "toggleSidebar": "Vista: Mostrar/Ocultar barra lateral",
     "unselectAll": "Selección: Deseleccionar todo",
@@ -106,11 +106,11 @@
     "title": "JSON del resultado cruise"
   },
   "quickPick": {
-    "commandPlaceholder": "Escribe el nombre de un comando para ejecutar...",
-    "filePlaceholder": "Buscar archivos y carpetas...",
+    "commandPlaceholder": "Escribe el nombre de un comando para ejecutar…",
+    "filePlaceholder": "Buscar archivos y carpetas…",
     "noMatchingCommands": "No hay comandos coincidentes",
     "typeToFilterCommands": "Escribe para filtrar comandos",
-    "noMatchingFiles": "No hay archivos o carpetas coincidentes",
+    "noMatchingFiles": "No hay archivos ni carpetas coincidentes",
     "startTyping": "Empieza a escribir para buscar"
   },
   "highlightEdge": {
@@ -147,17 +147,17 @@
       "warning": "Advertencia",
       "selected": "Seleccionado",
       "typeOnly": "Solo tipo",
-      "typeOnlyCircular": "Solo tipo circular"
+      "typeOnlyCircular": "Circulares (solo tipo)"
     },
     "edgeMenu": {
       "viewSource": "Ver origen",
       "viewTarget": "Ver destino"
     },
-    "emptySelection": "Seleccione archivos o carpetas para ver las dependencias",
+    "emptySelection": "Selecciona archivos o carpetas para ver las dependencias",
     "loading": "Cargando el grafo de dependencias",
     "buildError": "No se pudo construir el grafo de dependencias.",
     "autoLayoutOnly": "Solo diseño automático",
-    "autoLayoutOnlyHint": "Usar siempre el diseño automático y desactivar arrastrar y soltar. Con la opción desactivada, arrastrar y soltar está disponible; al contraer o expandir carpetas los vecinos no vuelven a moverse; use «Diseño automático» en el menú contextual de la carpeta para reorganizar su contenido.",
+    "autoLayoutOnlyHint": "Usar siempre el diseño automático y desactivar arrastrar y soltar. Con la opción desactivada, arrastrar y soltar está disponible; al contraer o expandir carpetas los vecinos no vuelven a moverse; usa «Diseño automático» en el menú contextual de la carpeta para reorganizar su contenido.",
     "edgesType": "Tipo de aristas",
     "edgesTypeBezier": "Bezier",
     "edgesTypeStraight": "Rectas",
@@ -222,7 +222,7 @@
   "sidebar": {
     "files": "Archivos",
     "rules": "Reglas",
-    "circular": "Circulares"
+    "circular": "Ciclos"
   },
   "circular": {
     "empty": "No hay dependencias circulares",
