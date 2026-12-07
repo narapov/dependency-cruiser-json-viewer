@@ -67,8 +67,17 @@ vi.mock('@xyflow/react', () => ({
   Background: () => null,
   Controls: () => null,
   MiniMap: () => null,
-  Panel: ({ children }: { children: ReactNode }) => <div>{children}</div>,
-  useReactFlow: () => ({ fitView, getNode }),
+  MiniMapNode: () => null,
+  Panel: ({ children, position }: { children?: ReactNode; position?: string }) => (
+    <div data-testid={position ? `panel-${position}` : 'panel'}>{children}</div>
+  ),
+  useReactFlow: () => ({
+    fitView,
+    getNode,
+    screenToFlowPosition: ({ x, y }: { x: number; y: number }) => ({ x, y }),
+    getNodes: () => [],
+    getInternalNode: () => undefined,
+  }),
 }));
 
 vi.mock('./helpers/routeEdgesWorker', () => ({
@@ -117,6 +126,11 @@ vi.mock('./hooks', async importOriginal => {
     }),
     useAutoFitView: vi.fn(),
     useEdgeContextMenu: () => ({ onEdgeContextMenu: vi.fn(), edgeContextMenu: null }),
+    useGraphHoverPath: () => ({
+      hoveredPath: 'src/hovered/path.ts',
+      onPointerMove: vi.fn(),
+      onPointerLeave: vi.fn(),
+    }),
   };
 });
 
@@ -241,5 +255,12 @@ describe('GraphCanvas', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /close/i }));
     expect(clearBuildFailed).toHaveBeenCalled();
+  });
+
+  it('renders hovered path in the bottom-left hovered path panel', () => {
+    renderGraphCanvas(<GraphCanvas {...baseProps} />);
+
+    const panel = screen.getByTestId('panel-bottom-left');
+    expect(panel).toHaveTextContent('src/hovered/path.ts');
   });
 });

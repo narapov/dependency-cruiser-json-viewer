@@ -4,6 +4,7 @@ export * from './useClearGraphMarkersOnEmptySelection';
 export * from './useCustomPositionedGraph';
 export * from './useDependencyGraphImperativeRef';
 export * from './useEdgeContextMenu';
+export * from './useGraphHoverPath';
 export * from './useGraphWorkspaceActions';
 export * from './useHighlightedEdges';
 export * from './useLayoutCache';

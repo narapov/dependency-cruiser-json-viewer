@@ -8,6 +8,7 @@ export function GraphLoader() {
 
   return (
     <Box
+      data-graph-loader
       sx={{
         position: 'absolute',
         inset: 0,
