@@ -117,11 +117,11 @@ export const DependencyEdge = memo(function DependencyEdge(props: EdgeProps) {
   const targetNode = useInternalNode(target);
   const edgesType = useWorkspaceStore(state => state.graphSettings.edgesType);
   const activePathSide = useWorkspaceStore(state => {
-    const { activePath } = state;
+    const { activePath, cruiseSnapshot } = state;
     if (!activePath) {
       return null;
     }
-    return isPathOnDependencyEdge(activePath, source, target, edgeData?.aggregated);
+    return isPathOnDependencyEdge(activePath, source, target, edgeData?.aggregated, cruiseSnapshot);
   });
   const userEdgeHighlights = useWorkspaceStore(state => state.userEdgeHighlights);
   const isSelected = useSelectedDependencyEdgeStore(state => state.selectedEdgeId === id);
