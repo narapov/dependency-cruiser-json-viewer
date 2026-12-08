@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.13.0](https://github.com/narapov/dependency-cruiser-json-viewer/compare/v1.12.1...v1.13.0) (2026-12-08)
+
+### Features
+
+- highlight activePath incoming/outgoing edges for open folders ([#40](https://github.com/narapov/dependency-cruiser-json-viewer/issues/40)) ([fdbd5a5](https://github.com/narapov/dependency-cruiser-json-viewer/commit/fdbd5a5c69a5177d38ed663fecc2b49f5c30f5a5))
+- show hovered cruise path on the graph canvas ([#39](https://github.com/narapov/dependency-cruiser-json-viewer/issues/39)) ([90349fd](https://github.com/narapov/dependency-cruiser-json-viewer/commit/90349fd049085e3d6de70c9af6532f0bcfd8f099))
+
+### Miscellaneous Chores
+
+- improve translation consistency across locales ([#41](https://github.com/narapov/dependency-cruiser-json-viewer/issues/41)) ([86ef962](https://github.com/narapov/dependency-cruiser-json-viewer/commit/86ef96252c57f7b0b5622692009a85272ea159f0))
+
 ## [1.12.1](https://github.com/narapov/dependency-cruiser-json-viewer/compare/v1.12.0...v1.12.1) (2026-12-06)
 
 ### Bug Fixes
