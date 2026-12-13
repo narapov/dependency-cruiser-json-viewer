@@ -2,7 +2,6 @@
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
@@ -32,12 +31,15 @@ const { values, positionals } = parseArgs({
 
 function printUsage() {
   console.error(
-    `Usage: dependency-cruiser-json-viewer <path-to-cruise-result.json> [--port <number>] [--host <host>] [--watch] [--no-open] [--workspace-settings <path>]
+    `Usage:
+  dependency-cruiser-json-viewer <path-to-cruise-result.json> [options]
+  dependency-cruiser-json-viewer [options] < cruise-result.json
+  … | dependency-cruiser-json-viewer [options]
 
 Options:
-  --port, -p              HTTP port (default: ${DEFAULT_PORT})
+  --port, -p              HTTP port: number or auto (default: auto, tries ${DEFAULT_PORT} then next free)
   --host, -h              Bind host (default: ${DEFAULT_HOST})
-  --watch, -w             Watch cruise JSON and notify the UI to reload
+  --watch, -w             Watch cruise JSON file and notify the UI to reload (file path mode only)
   --no-open               Do not open the viewer in the default browser
   --workspace-settings    Path to a saved workspace JSON applied once on startup (not watched)
 `,
@@ -66,30 +68,70 @@ function assertJsonFile(filePath, label) {
   }
 }
 
-if (values.help || positionals.length === 0) {
-  printUsage();
-  process.exit(values.help ? 0 : 1);
+/**
+ * @returns {Promise<Buffer>}
+ */
+function readStdinToBuffer() {
+  return new Promise((resolve, reject) => {
+    /** @type {Buffer[]} */
+    const chunks = [];
+    process.stdin.on('data', chunk => {
+      chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+    });
+    process.stdin.on('end', () => {
+      resolve(Buffer.concat(chunks));
+    });
+    process.stdin.on('error', reject);
+  });
 }
 
-const cruiseJsonPath = path.resolve(positionals[0]);
+if (values.help) {
+  printUsage();
+  process.exit(0);
+}
+
+const stdinMode = positionals.length === 0;
+
+if (stdinMode && process.stdin.isTTY) {
+  console.error('Error: provide a path to cruise-result.json, or pipe cruise JSON on stdin');
+  printUsage();
+  process.exit(1);
+}
+
 const watchMode = values.watch === true;
+
+if (stdinMode && watchMode) {
+  console.error('Error: --watch is not supported when reading cruise result from stdin');
+  process.exit(1);
+}
+
+const cruiseJsonPath = stdinMode ? null : path.resolve(positionals[0]);
 const shouldOpenBrowser = !values['no-open'] && process.env.BROWSER !== 'none';
 const workspaceSettingsPath = values['workspace-settings'] != null ? path.resolve(values['workspace-settings']) : null;
 const initialWorkspaceSettings = workspaceSettingsPath != null;
 
-assertJsonFile(cruiseJsonPath, 'cruise result');
+if (cruiseJsonPath != null) {
+  assertJsonFile(cruiseJsonPath, 'cruise result');
+}
 
 if (workspaceSettingsPath != null) {
   assertJsonFile(workspaceSettingsPath, 'workspace settings');
 }
 
-const portExplicit = values.port !== undefined;
-const port = portExplicit ? Number(values.port) : DEFAULT_PORT;
-if (!Number.isInteger(port) || port < 1 || port > MAX_PORT) {
-  console.error(`Error: invalid port: ${values.port ?? ''}`);
-  process.exit(1);
+const portRaw = values.port;
+const portAuto = portRaw === undefined || portRaw === 'auto';
+/** @type {number} */
+let port = DEFAULT_PORT;
+
+if (!portAuto) {
+  port = Number(portRaw);
+  if (!Number.isInteger(port) || port < 1 || port > MAX_PORT) {
+    console.error(`Error: invalid port: ${portRaw ?? ''}`);
+    process.exit(1);
+  }
 }
 
+const portExplicit = !portAuto;
 const host = values.host ?? DEFAULT_HOST;
 /** @type {number} */
 let listenPort = port;
@@ -105,58 +147,6 @@ const distDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '../dist
 if (!fs.existsSync(distDir)) {
   console.error(`Error: dist directory not found at ${distDir}. Run npm run build first.`);
   process.exit(1);
-}
-
-const server = http.createServer(async (req, res) => {
-  const { pathname } = new URL(req.url ?? '/', listenUrl());
-
-  if (pathname === '/envs.js') {
-    res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
-    res.end(`window.envs = { watch: ${watchMode}, initialWorkspaceSettings: ${initialWorkspaceSettings} };\n`);
-    return;
-  }
-
-  if (pathname === '/cruise-result.json') {
-    res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    fs.createReadStream(cruiseJsonPath).pipe(res);
-    return;
-  }
-
-  if (pathname === '/workspace-settings.json') {
-    if (workspaceSettingsPath == null) {
-      res.statusCode = 404;
-      res.end('Not found');
-      return;
-    }
-    res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    fs.createReadStream(workspaceSettingsPath).pipe(res);
-    return;
-  }
-
-  await handler(req, res, {
-    public: distDir,
-    rewrites: [{ source: '**', destination: '/index.html' }],
-  });
-});
-
-/** @type {import('socket.io').Server | undefined} */
-let io;
-
-if (watchMode) {
-  io = new SocketIoServer(server, { path: CRUISE_RESULT_SOCKET_PATH });
-  const cruiseJsonWatcher = chokidar.watch(cruiseJsonPath, {
-    ignoreInitial: true,
-    awaitWriteFinish: { stabilityThreshold: 200, pollInterval: 50 },
-  });
-  cruiseJsonWatcher.on('all', eventName => {
-    if (eventName === 'add' || eventName === 'change') {
-      io?.emit(CRUISE_RESULT_CHANGED_EVENT);
-    }
-  });
-  server.on('close', () => {
-    void cruiseJsonWatcher.close();
-    void io?.close();
-  });
 }
 
 /**
@@ -176,90 +166,123 @@ function exitNoFreePort() {
   process.exit(1);
 }
 
-/**
- * @returns {Promise<boolean>}
- */
-function askUseNextFreePort() {
-  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
-  return new Promise(resolve => {
-    const finish = accepted => {
-      rl.close();
-      resolve(accepted);
-    };
+async function main() {
+  /** @type {Buffer | null} */
+  let cruiseResultBody = null;
 
-    rl.once('SIGINT', () => {
-      finish(false);
-    });
+  if (stdinMode) {
+    cruiseResultBody = await readStdinToBuffer();
+  }
 
-    rl.question(`Port ${DEFAULT_PORT} is in use. Use next free port? [Y/n] `, answer => {
-      const normalized = answer.trim().toLowerCase();
-      finish(normalized === '' || normalized === 'y' || normalized === 'yes');
+  const server = http.createServer(async (req, res) => {
+    const { pathname } = new URL(req.url ?? '/', listenUrl());
+
+    if (pathname === '/envs.js') {
+      res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+      res.end(`window.envs = { watch: ${watchMode}, initialWorkspaceSettings: ${initialWorkspaceSettings} };\n`);
+      return;
+    }
+
+    if (pathname === '/cruise-result.json') {
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      if (cruiseResultBody != null) {
+        res.end(cruiseResultBody);
+        return;
+      }
+      fs.createReadStream(/** @type {string} */ (cruiseJsonPath)).pipe(res);
+      return;
+    }
+
+    if (pathname === '/workspace-settings.json') {
+      if (workspaceSettingsPath == null) {
+        res.statusCode = 404;
+        res.end('Not found');
+        return;
+      }
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      fs.createReadStream(workspaceSettingsPath).pipe(res);
+      return;
+    }
+
+    await handler(req, res, {
+      public: distDir,
+      rewrites: [{ source: '**', destination: '/index.html' }],
     });
   });
-}
 
-function onListening() {
-  const url = listenUrl();
-  const watchSuffix = watchMode ? ' (watch)' : '';
-  console.log(`dependency-cruiser-json-viewer is running at ${url}${watchSuffix}`);
+  /** @type {import('socket.io').Server | undefined} */
+  let io;
 
-  if (shouldOpenBrowser) {
-    // Failures are ignored so the server keeps running; URL is already printed above.
-    void open(url).catch(() => {});
-  }
-}
-
-/**
- * @param {number} candidatePort
- */
-function listenOn(candidatePort) {
-  listenPort = candidatePort;
-  server.listen(candidatePort, host, onListening);
-}
-
-function listenOnNextCandidate() {
-  const candidatePort = listenPort + 1;
-  if (candidatePort > MAX_PORT) {
-    exitNoFreePort();
-  }
-  // listen(..., cb) registers once('listening'); a failed bind leaves it attached.
-  server.removeListener('listening', onListening);
-  listenOn(candidatePort);
-}
-
-/**
- * @param {NodeJS.ErrnoException} err
- */
-async function handleServerError(err) {
-  if (err.code !== 'EADDRINUSE') {
-    console.error(`Error: ${err.message}`);
-    process.exit(1);
+  if (watchMode && cruiseJsonPath != null) {
+    io = new SocketIoServer(server, { path: CRUISE_RESULT_SOCKET_PATH });
+    const cruiseJsonWatcher = chokidar.watch(cruiseJsonPath, {
+      ignoreInitial: true,
+      awaitWriteFinish: { stabilityThreshold: 200, pollInterval: 50 },
+    });
+    cruiseJsonWatcher.on('all', eventName => {
+      if (eventName === 'add' || eventName === 'change') {
+        io?.emit(CRUISE_RESULT_CHANGED_EVENT);
+      }
+    });
+    server.on('close', () => {
+      void cruiseJsonWatcher.close();
+      void io?.close();
+    });
   }
 
-  if (portExplicit) {
-    exitPortInUse(listenPort);
+  function onListening() {
+    const url = listenUrl();
+    const watchSuffix = watchMode ? ' (watch)' : '';
+    console.log(`dependency-cruiser-json-viewer is running at ${url}${watchSuffix}`);
+
+    if (shouldOpenBrowser) {
+      // Failures are ignored so the server keeps running; URL is already printed above.
+      void open(url).catch(() => {});
+    }
   }
 
-  // Already recovering past the default: keep scanning without prompting again.
-  if (listenPort !== DEFAULT_PORT) {
+  /**
+   * @param {number} candidatePort
+   */
+  function listenOn(candidatePort) {
+    listenPort = candidatePort;
+    server.listen(candidatePort, host, onListening);
+  }
+
+  function listenOnNextCandidate() {
+    const candidatePort = listenPort + 1;
+    if (candidatePort > MAX_PORT) {
+      exitNoFreePort();
+    }
+    // listen(..., cb) registers once('listening'); a failed bind leaves it attached.
+    server.removeListener('listening', onListening);
+    listenOn(candidatePort);
+  }
+
+  /**
+   * @param {NodeJS.ErrnoException} err
+   */
+  function handleServerError(err) {
+    if (err.code !== 'EADDRINUSE') {
+      console.error(`Error: ${err.message}`);
+      process.exit(1);
+    }
+
+    if (portExplicit) {
+      exitPortInUse(listenPort);
+    }
+
     listenOnNextCandidate();
-    return;
   }
 
-  if (!process.stdin.isTTY) {
-    exitPortInUse(listenPort);
-  }
+  server.on('error', err => {
+    handleServerError(err);
+  });
 
-  const accepted = await askUseNextFreePort();
-  if (!accepted) {
-    exitPortInUse(DEFAULT_PORT);
-  }
-
-  listenOnNextCandidate();
+  listenOn(port);
 }
 
-server.on('error', err => {
-  void handleServerError(err);
+void main().catch(err => {
+  console.error(`Error: ${err instanceof Error ? err.message : String(err)}`);
+  process.exit(1);
 });
-
-listenOn(port);
