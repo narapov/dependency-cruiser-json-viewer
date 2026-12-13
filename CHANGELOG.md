@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.14.0](https://github.com/narapov/dependency-cruiser-json-viewer/compare/v1.13.0...v1.14.0) (2026-12-13)
+
+### Features
+
+- **cli:** accept cruise JSON from stdin and auto-pick free port ([#42](https://github.com/narapov/dependency-cruiser-json-viewer/issues/42)) ([86447fe](https://github.com/narapov/dependency-cruiser-json-viewer/commit/86447fea2814d328e53059ffff46bd3a8ddf0d76))
+
 ## [1.13.0](https://github.com/narapov/dependency-cruiser-json-viewer/compare/v1.12.1...v1.13.0) (2026-12-08)
 
 ### Features
