@@ -62,7 +62,9 @@ Typing `>` at the start of the quick-search query switches to command mode (same
 
 ## Usage
 
-Install as a dev dependency and serve your dependency-cruiser JSON output in the browser:
+Install as a dev dependency and serve your dependency-cruiser JSON output in the browser.
+
+### File path
 
 ```bash
 npm install -D dependency-cruiser-json-viewer
@@ -72,11 +74,34 @@ npx dependency-cruiser-json-viewer cruise-result.json
 # (opens the default browser unless --no-open or BROWSER=none)
 ```
 
-Optional flags:
+With a file path, the CLI streams that JSON at `/cruise-result.json` without copying it. Stdin is ignored when a path is given.
+
+### Stdin (pipe)
+
+Pipe cruise JSON with no file path (stdin must not be a TTY):
+
+```bash
+npx depcruise src -T json | npx dependency-cruiser-json-viewer
+```
+
+The payload is buffered in memory and served at `/cruise-result.json`. `--watch` / `-w` is not supported in stdin mode (there is no file to watch). Invoking the CLI with no path on an interactive terminal errors — pass a file path or pipe JSON.
+
+### Options
+
+| Option                            | Description                                                                                                                                                 |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--port`, `-p` `<number \| auto>` | HTTP listen port. Default: `auto` — try `7347`, then the next free port up through `65535` with no prompt. A numeric value binds exactly and fails if busy. |
+| `--host`, `-h` `<host>`           | Bind host (default: `localhost`).                                                                                                                           |
+| `--watch`, `-w`                   | Watch the cruise JSON **file** and notify the UI to reload (file-path mode only; invalid with stdin).                                                       |
+| `--no-open`                       | Do not open the viewer in the default browser (`BROWSER=none` also disables open).                                                                          |
+| `--workspace-settings` `<path>`   | Path to a saved workspace JSON applied once on startup (same as **Workspace: Load Settings**; not watched).                                                 |
 
 ```bash
 npx dependency-cruiser-json-viewer cruise-result.json --port 9000
 # dependency-cruiser-json-viewer is running at http://localhost:9000
+
+npx dependency-cruiser-json-viewer cruise-result.json --port auto
+# same as omitting --port: try 7347, then next free
 
 npx dependency-cruiser-json-viewer cruise-result.json --watch
 # or -w — reload the UI when the cruise JSON file changes
@@ -87,8 +112,6 @@ npx dependency-cruiser-json-viewer cruise-result.json --no-open
 npx dependency-cruiser-json-viewer cruise-result.json --workspace-settings workspace.json
 # apply a previously saved workspace once on startup (same as Workspace: Load Settings)
 ```
-
-The CLI serves the built viewer from `dist` and streams your JSON file at `/cruise-result.json` without copying it.
 
 Use `--workspace-settings` when you already have a saved workspace and do not want to load it manually every time. The file is applied once at startup using the same replace semantics as **Workspace: Load Settings**; it is **not** watched even with `--watch`. Manual **Workspace: Load Settings** remains available afterward.
 
